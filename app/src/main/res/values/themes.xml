@@ -1,0 +1,11 @@
+<resources>
+    <style name="Theme.MuseVault" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="android:windowBackground">#0A0E17</item>
+        <item name="android:statusBarColor">#0A0E17</item>
+        <item name="android:navigationBarColor">#0A0E17</item>
+        <item name="colorPrimary">#00E5FF</item>
+        <item name="colorSecondary">#10B981</item>
+        <item name="colorSurface">#131B2E</item>
+        <item name="colorOnSurface">#F8FAFC</item>
+    </style>
+</resources>
