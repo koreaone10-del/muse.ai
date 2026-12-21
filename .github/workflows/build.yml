@@ -23,6 +23,11 @@ jobs:
         with:
           gradle-version: '8.7'
 
+      - name: Copy logo from root to drawable
+        run: |
+          mkdir -p app/src/main/res/drawable
+          cp 1797861558287.jpg app/src/main/res/drawable/app_logo.jpg
+
       - name: Build Debug APK
         run: gradle assembleDebug
 
