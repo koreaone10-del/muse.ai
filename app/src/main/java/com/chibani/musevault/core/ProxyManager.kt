@@ -21,7 +21,7 @@ data class ProxyNode(
 object ProxyManager {
 
     private val PROXY_SOURCES = listOf(
-        "https://api.proxyscrape.com/v2/?request=displayproxies&protocol=http&timeout=5000&country=US&ssl=all&anonymity=elite",
+        "https://api.proxyscrape.com/v2/?request=displayproxies&protocol=http&timeout=7000&country=US&ssl=all&anonymity=all",
         "https://raw.githubusercontent.com/TheSpeedX/PROXY-List/master/http.txt",
         "https://raw.githubusercontent.com/monosans/proxy-list/main/proxies/http.txt"
     )
@@ -32,10 +32,10 @@ object ProxyManager {
         for (sourceUrl in PROXY_SOURCES) {
             try {
                 val conn = URL(sourceUrl).openConnection() as HttpURLConnection
-                conn.connectTimeout = 4000
-                conn.readTimeout = 4000
+                conn.connectTimeout = 5000
+                conn.readTimeout = 5000
                 conn.inputStream.bufferedReader().useLines { lines ->
-                    lines.take(25).forEach { line ->
+                    lines.take(40).forEach { line ->
                         val parts = line.trim().split(":")
                         if (parts.size == 2) {
                             val port = parts[1].toIntOrNull()
@@ -52,17 +52,17 @@ object ProxyManager {
         }
 
         var bestNode: ProxyNode? = null
-        for (node in candidates.take(15)) {
+        for (node in candidates.take(30)) {
             val start = System.currentTimeMillis()
             try {
                 Socket().use { socket ->
-                    socket.connect(InetSocketAddress(node.host, node.port), 1500)
+                    socket.connect(InetSocketAddress(node.host, node.port), 3000)
                 }
                 val ping = System.currentTimeMillis() - start
                 if (bestNode == null || ping < bestNode.latencyMs) {
                     bestNode = node.copy(latencyMs = ping)
                 }
-                if (ping < 350) break
+                if (ping < 600) break
             } catch (_: Exception) {
             }
         }
